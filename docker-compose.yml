@@ -1,0 +1,7 @@
+# The static portfolio site, served by nginx on http://localhost:8000.
+#   docker compose up -d --build --wait
+services:
+  webapp:
+    build: ./webapp
+    ports:
+      - "8000:80"

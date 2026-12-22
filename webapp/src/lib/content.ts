@@ -12,8 +12,10 @@ export const profile: Profile = {
 	bio: [
 		'I like working close to the protocol: standards-compliant REST APIs, network protocols on top ' +
 			'of UDP, message queues, and compilers that turn one language into another.',
-		'Most of my work is in Python, TypeScript and Go. Recently I built Patchwork, which has a Claude ' +
-			'agent make one code change across many repositories and opens the pull requests; an online ' +
+		'Most of my work is in Python, TypeScript and Go. Recently I built Tributary, a visual editor ' +
+			'for AI workflows where Claude is one node among triggers, HTTP, Git, MCP and more; Patchwork, ' +
+			'which has a Claude agent make one code change across many repositories and opens the pull ' +
+			'requests; an online ' +
 			'judge with Go runners fed through RabbitMQ; and a FHIR R5 REST layer with a SvelteKit ' +
 			'frontend. Before that: a SvelteKit and Flask scheduling system, an interactive simulator for ' +
 			'numerical spiking neural P systems, and deep-learning models that detect harmful text in Filipino.'
@@ -43,6 +45,33 @@ export const profile: Profile = {
 
 export const projects: Project[] = [
 	{
+		slug: 'tributary',
+		title: 'Tributary',
+		summary:
+			'A visual editor for AI workflows: drag nodes onto a canvas, connect them and run the result, with Claude as the AI step.',
+		body: [
+			'Drag nodes onto a canvas, connect them, and run the result: each node passes its output to ' +
+				'the next. Claude nodes stream their output into the canvas and can return JSON matching a ' +
+				'schema, an Agent node works through a task over several turns with tools, and around them ' +
+				'sit more than thirty other nodes: HTTP, a headless browser, Git on GitHub, GitLab and ' +
+				'Phabricator, Slack, Discord, Teams and email, databases, approvals, branching and list ' +
+				'handling. While a run goes, the canvas shows the path its data takes.',
+			'Workflows start by hand, from a webhook or on a cron schedule, and the last runs of each are ' +
+				'kept to replay on the canvas. It speaks MCP both ways: workflows use the tools, resources and ' +
+				'prompts of any MCP server, and Claude Code or Claude Desktop can run saved workflows as tools. ' +
+				'Secrets are filled in only where a node names them and hidden in everything a run reports.',
+			'It is one SvelteKit project (Svelte Flow, Tailwind, the Claude API or Agent SDK) that runs as a ' +
+				'web app, an Electron desktop app or a Docker image, tested with fuzzing, live tests against ' +
+				'local services, Playwright screenshots and accessibility checks.'
+		].join('\n\n'),
+		tags: ['typescript', 'svelte', 'electron', 'ai-agents', 'mcp', 'docker'],
+		organization: '',
+		repositories: [{ label: 'Tributary', url: `${GITHUB}/Tributary` }],
+		liveUrl: '',
+		featured: true,
+		year: 2026
+	},
+	{
 		slug: 'patchwork',
 		title: 'Patchwork',
 		summary:
@@ -50,8 +79,9 @@ export const projects: Project[] = [
 		body: [
 			'Describe a code change once, pick the GitHub or GitLab repositories it applies to, and a ' +
 				'Claude agent makes it in an isolated copy of each. You review the diffs, and Patchwork opens ' +
-				'the pull requests. It can also review pull requests, answer questions about your code and ' +
-				'compare approaches.',
+				'the pull requests. It can also review pull requests, address a review by making the changes ' +
+				'on the pull request’s branch and replying once they are pushed, answer questions about your ' +
+				'code and compare approaches.',
 			'It is a SvelteKit UI (Tailwind, shadcn-svelte, Paraglide in English and Spanish) over a Node ' +
 				'engine that handles git, worktrees, the agent, checks and pull requests. It runs as an ' +
 				'Electron desktop app or as a web app, locally or in Docker.'
